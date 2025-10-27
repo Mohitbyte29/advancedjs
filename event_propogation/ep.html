@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+    </style>
+</head>
+
+<body>
+    <section>
+        <div id="outer">
+            Outer
+            <div id="middle">
+                Middle
+
+                <div id="inner">
+                    Inner
+                </div>
+            </div>
+        </div>
+
+    </section>
+    <script>
+        const callOuter = (event) => {
+            console.table([
+                {
+                    Info: "I am the outer Part",
+                    Target: event.target,
+                    currentTarget: event.currentTarget,
+                },
+            ]);
+        };
+
+        const callMiddle = (event) => {
+            console.table([
+                {
+                    Info: "I am the middle Part",
+                    Target: event.target,
+                    currentTarget: event.currentTarget,
+                },
+            ]);
+        };
+        const callInner = (event) => {
+            console.table([
+                {
+                    Info: "I am the inner Part",
+                    Target: event.target,
+                    currentTarget: event.currentTarget,
+                },
+            ]);
+        };
+
+        // Bubbling
+        // document.getElementById("outer").addEventListener('click', callOuter);
+        // document.getElementById('middle').addEventListener('click', callMiddle);
+        // document.getElementById('inner').addEventListener('click', callInner);
+
+        
+        // Capturing
+        document.getElementById("outer").addEventListener('click', callOuter, true);
+        document.getElementById('middle').addEventListener('click', callMiddle, true);
+        document.getElementById('inner').addEventListener('click', callInner, true);
+
+
+    </script>
+</body>
+
+</html>

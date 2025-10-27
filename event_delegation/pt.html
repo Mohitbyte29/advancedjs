@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Periodic-Table</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .mainBody{
+            display: grid;
+            grid-template-columns: repeat(10, 10rem);
+            gap: 1rem;
+        }
+        .number{
+            border: solid brown 2px;
+            padding: 2rem;
+            background: #000;
+            text-align: center;
+        }
+        .number:hover{
+            transition: all 0.3s;
+            background: transparent;
+            cursor: pointer;
+        }
+        .element{
+            border: solid brown 2px;
+            padding: 2rem;
+            background: #000;
+            text-align: center;
+        }
+        .element:hover{
+            transition: all 0.3s;
+            background: transparent;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Event Delegation - Periodic Table</h1>
+    <br>
+    <br>
+    <br>
+    <section class="mainBody"></section>
+    <!-- <script>
+
+
+        function initializePeriodicTable(){
+            const mainBody = document.querySelector(".mainBody");
+
+            for(let i = 1; i<=50; i++){
+                const element = document.createElement('div');
+                element.classList.add('number');
+                element.innerText = `Element ${i}`;
+                mainBody.append(element);
+            }
+
+            mainBody.addEventListener('click', (e) => {
+                alert(e.target.innerText);
+            })
+        }
+        initializePeriodicTable();
+    </script> -->
+
+    <script>
+        function initializePeriodicTable(){
+            const mainBody = document.querySelector(".mainBody");
+
+            const createPE = (symbol, atomicNumber, name) => {
+                const element = document.createElement('div');
+                element.classList.add('element');
+                element.innerHTML = symbol;
+
+                element.setAttribute("data-atomic-number", atomicNumber);
+                element.setAttribute("data-element-name", name);
+                // Dynamically set the attribute
+
+                return element;
+            }
+
+            const handleClick = (e) => {
+                const target = e.target;
+
+                if(target.classList.contains("element")){
+                    const atomicNumber = target.getAttribute("data-atomic-number");
+                    const elementName = target.getAttribute("data-element-name");
+                    alert(`Atomic Number: ${atomicNumber}\nElement Name: ${elementName}`)
+                }
+            }
+
+            for(let i = 1; i<=50; i++){
+                const element = createPE(`Elem${i}`, i, `Element ${i}`);
+                mainBody.append(element);
+            }
+
+            mainBody.addEventListener('click', handleClick);
+        }
+
+        initializePeriodicTable();
+    </script>
+</body>
+</html>
